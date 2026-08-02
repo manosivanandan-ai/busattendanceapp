@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Bus Attendance</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🚌 Bus Attendance</h1>
+    <div id="today-date" class="date"></div>
+  </header>
+
+  <main>
+    <section class="summary" id="summary">
+      <div class="stat present">
+        <span class="stat-num" id="count-present">0</span>
+        <span class="stat-label">Present</span>
+      </div>
+      <div class="stat absent">
+        <span class="stat-num" id="count-absent">0</span>
+        <span class="stat-label">Absent</span>
+      </div>
+      <div class="stat unmarked">
+        <span class="stat-num" id="count-unmarked">0</span>
+        <span class="stat-label">Unmarked</span>
+      </div>
+    </section>
+
+    <section class="actions">
+      <input id="search" type="text" placeholder="Search kid..." />
+      <button id="mark-all-present" class="btn small">Mark all present</button>
+      <button id="reset-day" class="btn small ghost">Reset today</button>
+    </section>
+
+    <ul id="kid-list" class="kid-list"></ul>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p>No kids added yet.</p>
+      <p>Use "Manage Kids" below to add your first child.</p>
+    </div>
+  </main>
+
+  <footer>
+    <button id="toggle-manage" class="btn ghost full">Manage Kids</button>
+    <div id="manage-panel" class="manage-panel" hidden>
+      <form id="add-kid-form">
+        <input id="new-kid-name" type="text" placeholder="Child's name" required />
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <ul id="manage-list" class="manage-list"></ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
